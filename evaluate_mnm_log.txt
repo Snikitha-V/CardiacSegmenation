@@ -1,0 +1,119 @@
+GPU: NVIDIA RTX A2000 12GB  (12.0 GB)
+Device: cuda
+
+======================================================================
+  ZERO-SHOT M&M-AI EVALUATION  -- ACDC-trained -> M&M-AI test
+======================================================================
+Vendor map loaded: 320 patients
+Total evaluation patients: 170
+Total evaluation slices: 4048
+  [CACHED] CSFGAUNetDay2: Mean=0.4483
+  [CACHED] EffFrozenCSFGAUNet: Mean=0.4538
+  [CACHED] FixedEffFrozenCSFGAUNet: Mean=0.4601
+  [CACHED] AttentionUNet: Mean=0.4613
+
+
+============================================================
+  Evaluating: nnUNet
+  Weights   : best_nnunet_acdc.pt
+============================================================
+  [X] ERROR: No module named 'numpy._core'
+
+============================================================
+  Evaluating: EffUNet
+  Weights   : best_eff_only_acdc.pt
+============================================================
+Loaded tf_efficientnetv2_m with RANDOM initialization (no pretrained weights)
+
+  Overall (170 patients, 190.9s):
+    RV  = 0.3075
+    MYO = 0.7887
+    LV  = 0.2540
+    Mean= 0.4500
+
+  Per-Vendor breakdown:
+         Canon ( 50 pts): RV=0.3588  MYO=0.8053  LV=0.3194  Mean=0.4945
+            GE ( 50 pts): RV=0.3332  MYO=0.7877  LV=0.2637  Mean=0.4615
+       Philips ( 50 pts): RV=0.2364  MYO=0.7993  LV=0.1956  Mean=0.4104
+       Siemens ( 20 pts): RV=0.2926  MYO=0.7229  LV=0.2124  Mean=0.4093
+
+============================================================
+  Evaluating: EffAttUNet (scratch)
+  Weights   : best_eff_attn_scratch.pt
+============================================================
+Loaded tf_efficientnetv2_m with RANDOM initialization (no pretrained weights)
+
+  Overall (170 patients, 190.7s):
+    RV  = 0.2834
+    MYO = 0.7488
+    LV  = 0.2402
+    Mean= 0.4241
+
+  Per-Vendor breakdown:
+         Canon ( 50 pts): RV=0.3408  MYO=0.7730  LV=0.2996  Mean=0.4711
+            GE ( 50 pts): RV=0.2999  MYO=0.7663  LV=0.2743  Mean=0.4469
+       Philips ( 50 pts): RV=0.2157  MYO=0.7433  LV=0.1697  Mean=0.3762
+       Siemens ( 20 pts): RV=0.2677  MYO=0.6585  LV=0.1826  Mean=0.3696
+
+============================================================
+  Evaluating: EffCSFGAUNet (pretrained)
+  Weights   : best_eff_csfga_pretrained.pt
+============================================================
+Loaded tf_efficientnetv2_m with RANDOM initialization (no pretrained weights)
+
+  Overall (170 patients, 200.1s):
+    RV  = 0.3049
+    MYO = 0.8114
+    LV  = 0.2902
+    Mean= 0.4688
+
+  Per-Vendor breakdown:
+         Canon ( 50 pts): RV=0.3543  MYO=0.8079  LV=0.3559  Mean=0.5060
+            GE ( 50 pts): RV=0.3320  MYO=0.8367  LV=0.3034  Mean=0.4907
+       Philips ( 50 pts): RV=0.2332  MYO=0.8143  LV=0.2262  Mean=0.4246
+       Siemens ( 20 pts): RV=0.2930  MYO=0.7497  LV=0.2531  Mean=0.4319
+
+============================================================
+  Evaluating: EffCSFGAUNet (scratch)
+  Weights   : best_eff_csfga_scratch.pt
+============================================================
+Loaded tf_efficientnetv2_m with RANDOM initialization (no pretrained weights)
+
+  Overall (170 patients, 198.5s):
+    RV  = 0.2782
+    MYO = 0.7743
+    LV  = 0.2623
+    Mean= 0.4383
+
+  Per-Vendor breakdown:
+         Canon ( 50 pts): RV=0.3202  MYO=0.7917  LV=0.3426  Mean=0.4849
+            GE ( 50 pts): RV=0.2994  MYO=0.7988  LV=0.2848  Mean=0.4610
+       Philips ( 50 pts): RV=0.2139  MYO=0.7735  LV=0.1834  Mean=0.3903
+       Siemens ( 20 pts): RV=0.2813  MYO=0.6719  LV=0.2023  Mean=0.3852
+
+Detailed results saved: C:\Users\student\Desktop\unet\scores\mnm_zeroshot\mnm_zeroshot_20260219_132812.json
+CSV summary saved: C:\Users\student\Desktop\unet\scores\mnm_zeroshot\mnm_zeroshot_20260219_132812.csv
+
+==========================================================================================
+  FINAL ZERO-SHOT CROSS-DATASET RESULTS  -- ACDC -> M&M-AI
+==========================================================================================
+Model                                    RV     MYO      LV    Mean
+------------------------------------------------------------------------------------------
+EffCSFGAUNet (pretrained)            0.3049  0.8114  0.2902  0.4688
+AttentionUNet                        0.2987  0.8060  0.2793  0.4613
+FixedEffFrozenCSFGAUNet              0.3034  0.7919  0.2850  0.4601
+EffFrozenCSFGAUNet                   0.3008  0.7840  0.2768  0.4538
+EffUNet                              0.3075  0.7887  0.2540  0.4500
+CSFGAUNetDay2                        0.3080  0.7651  0.2718  0.4483
+EffCSFGAUNet (scratch)               0.2782  0.7743  0.2623  0.4383
+EffAttUNet (scratch)                 0.2834  0.7488  0.2402  0.4241
+
+==========================================================================================
+  VENDOR BREAKDOWN  -- Best model: EffCSFGAUNet (pretrained)
+==========================================================================================
+       Canon ( 50 pts): RV=0.3543  MYO=0.8079  LV=0.3559  Mean=0.5060
+          GE ( 50 pts): RV=0.3320  MYO=0.8367  LV=0.3034  Mean=0.4907
+     Philips ( 50 pts): RV=0.2332  MYO=0.8143  LV=0.2262  Mean=0.4246
+     Siemens ( 20 pts): RV=0.2930  MYO=0.7497  LV=0.2531  Mean=0.4319
+
+Done! Results in: C:\Users\student\Desktop\unet\scores\mnm_zeroshot

@@ -1,0 +1,241 @@
+================================================================================
+           COMPREHENSIVE K-FOLD CROSS-VALIDATION RESULTS SUMMARY
+                    ACDC Cardiac MRI Segmentation
+================================================================================
+Generated: January 17, 2026
+Dataset: ACDC (100 patients)
+Task: Multi-class Segmentation (RV, MYO, LV)
+
+================================================================================
+                         MODEL COMPARISON OVERVIEW
+================================================================================
+
+┌─────────────────────────────┬───────────┬────────────┬────────────┬────────────┬────────────┐
+│ Model                       │ Folds/Ep  │ Mean Dice  │ RV Dice    │ MYO Dice   │ LV Dice    │
+├─────────────────────────────┼───────────┼────────────┼────────────┼────────────┼────────────┤
+│ Attention U-Net             │ 5/50      │ 0.9104±0.01│ 0.9033±0.01│ 0.8819±0.01│ 0.9460±0.00│
+│ 3D Res U-Net                │ 5/30      │ 0.8541±0.01│ 0.8491±0.01│ 0.8001±0.01│ 0.9131±0.01│
+│ nnU-Net                     │ 5/50      │ 0.8491±0.01│ 0.8313±0.01│ 0.8077±0.02│ 0.9085±0.01│
+│ EfficientNet+Attn (pretrain)│ 5/50      │ 0.8313±0.02│ 0.8181±0.01│ 0.7787±0.03│ 0.8969±0.02│
+│ EfficientNet-Only (scratch) │ 3/25      │ 0.8207±0.01│ 0.8011±0.02│ 0.7717±0.02│ 0.8893±0.01│
+│ EfficientNet+Attn (scratch) │ 3/25      │ 0.7879±0.01│ 0.7876±0.01│ 0.7143±0.02│ 0.8618±0.01│
+└─────────────────────────────┴───────────┴────────────┴────────────┴────────────┴────────────┘
+
+RANKING (by Mean Dice):
+  1. Attention U-Net              : 0.9104 ± 0.0060  ⭐ BEST
+  2. 3D Res U-Net                 : 0.8541 ± 0.0059
+  3. nnU-Net                      : 0.8491 ± 0.0104
+  4. EfficientNet+Attention (PT)  : 0.8313 ± 0.0199
+  5. EfficientNet-Only (scratch)  : 0.8207 ± 0.0093
+  6. EfficientNet+Attention (scr) : 0.7879 ± 0.0136
+
+================================================================================
+                    DETAILED PER-FOLD RESULTS
+================================================================================
+
+════════════════════════════════════════════════════════════════════════════════
+MODEL 1: ATTENTION U-NET
+════════════════════════════════════════════════════════════════════════════════
+Configuration: 5 folds, 50 epochs/fold, batch_size=16, lr=1e-4
+Pretrained: No (trained from scratch)
+Parameters: ~31.4M
+
+OVERALL:
+  Mean Dice: 0.9104 ± 0.0060
+  RV Dice:   0.9033 ± 0.0071
+  MYO Dice:  0.8819 ± 0.0087
+  LV Dice:   0.9460 ± 0.0041
+
+PER-FOLD SCORES:
+┌──────┬───────────┬────────┬────────┬────────┐
+│ Fold │ Mean Dice │ RV     │ MYO    │ LV     │
+├──────┼───────────┼────────┼────────┼────────┤
+│  1   │  0.9136   │ 0.9015 │ 0.8902 │ 0.9490 │
+│  2   │  0.9043   │ 0.8984 │ 0.8694 │ 0.9451 │
+│  3   │  0.9153   │ 0.9071 │ 0.8890 │ 0.9498 │
+│  4   │  0.9166   │ 0.9149 │ 0.8873 │ 0.9477 │ ← Best Fold
+│  5   │  0.9022   │ 0.8946 │ 0.8735 │ 0.9384 │
+└──────┴───────────┴────────┴────────┴────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+MODEL 2: nnU-Net
+════════════════════════════════════════════════════════════════════════════════
+Configuration: 5 folds, 50 epochs/fold, batch_size=16, lr=1e-4
+Pretrained: No (trained from scratch)
+Parameters: ~31M
+
+OVERALL:
+  Mean Dice: 0.8491 ± 0.0104
+  RV Dice:   0.8313 ± 0.0065
+  MYO Dice:  0.8077 ± 0.0193
+  LV Dice:   0.9085 ± 0.0080
+
+PER-FOLD SCORES:
+┌──────┬───────────┬────────┬────────┬────────┐
+│ Fold │ Mean Dice │ RV     │ MYO    │ LV     │
+├──────┼───────────┼────────┼────────┼────────┤
+│  1   │  0.8636   │ 0.8346 │ 0.8352 │ 0.9210 │ ← Best Fold
+│  2   │  0.8315   │ 0.8184 │ 0.7749 │ 0.9010 │
+│  3   │  0.8527   │ 0.8336 │ 0.8129 │ 0.9118 │
+│  4   │  0.8503   │ 0.8354 │ 0.8059 │ 0.9097 │
+│  5   │  0.8476   │ 0.8345 │ 0.8095 │ 0.8987 │
+└──────┴───────────┴────────┴────────┴────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+MODEL 3: 3D Res U-Net
+════════════════════════════════════════════════════════════════════════════════
+Configuration: 5 folds, 30 epochs/fold, batch_size=2, lr=1e-4
+Pretrained: No (trained from scratch)
+Parameters: ~4.7M
+
+OVERALL:
+  Mean Dice: 0.8541 ± 0.0059
+  RV Dice:   0.8491 ± 0.0086
+  MYO Dice:  0.8001 ± 0.0149
+  LV Dice:   0.9131 ± 0.0058
+
+PER-FOLD SCORES:
+┌──────┬───────────┬────────┬────────┬────────┐
+│ Fold │ Mean Dice │ RV     │ MYO    │ LV     │
+├──────┼───────────┼────────┼────────┼────────┤
+│  1   │  0.8595   │ 0.8415 │ 0.8182 │ 0.9187 │
+│  2   │  0.8456   │ 0.8486 │ 0.7751 │ 0.9131 │
+│  3   │  0.8546   │ 0.8591 │ 0.7926 │ 0.9120 │
+│  4   │  0.8612   │ 0.8582 │ 0.8066 │ 0.9187 │ ← Best Fold
+│  5   │  0.8496   │ 0.8379 │ 0.8080 │ 0.9030 │
+└──────┴───────────┴────────┴────────┴────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+MODEL 4: EfficientNet + Attention (PRETRAINED)
+════════════════════════════════════════════════════════════════════════════════
+Configuration: 5 folds, 50 epochs/fold, batch_size=16, lr=1e-4
+Pretrained: Yes (ImageNet-21K weights)
+Parameters: ~65M
+
+OVERALL:
+  Mean Dice: 0.8313 ± 0.0199
+  RV Dice:   0.8181 ± 0.0128
+  MYO Dice:  0.7787 ± 0.0311
+  LV Dice:   0.8969 ± 0.0186
+
+PER-FOLD SCORES:
+┌──────┬───────────┬────────┬────────┬────────┐
+│ Fold │ Mean Dice │ RV     │ MYO    │ LV     │
+├──────┼───────────┼────────┼────────┼────────┤
+│  1   │  0.8446   │ 0.8176 │ 0.8006 │ 0.9155 │
+│  2   │  0.7926   │ 0.7934 │ 0.7231 │ 0.8613 │
+│  3   │  0.8331   │ 0.8256 │ 0.7690 │ 0.9048 │
+│  4   │  0.8388   │ 0.8275 │ 0.7899 │ 0.8990 │
+│  5   │  0.8472   │ 0.8264 │ 0.8110 │ 0.9042 │ ← Best Fold
+└──────┴───────────┴────────┴────────┴────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+MODEL 5: EfficientNet-Only (FROM SCRATCH - No Pretrained)
+════════════════════════════════════════════════════════════════════════════════
+Configuration: 3 folds, 25 epochs/fold, batch_size=16, lr=1e-4
+Pretrained: No (random initialization)
+Parameters: ~65M
+
+OVERALL:
+  Mean Dice: 0.8207 ± 0.0093
+  RV Dice:   0.8011 ± 0.0166
+  MYO Dice:  0.7717 ± 0.0154
+  LV Dice:   0.8893 ± 0.0131
+
+PER-FOLD SCORES:
+┌──────┬───────────┬────────┬────────┬────────┐
+│ Fold │ Mean Dice │ RV     │ MYO    │ LV     │
+├──────┼───────────┼────────┼────────┼────────┤
+│  1   │  0.8219   │ 0.7801 │ 0.7798 │ 0.9058 │
+│  2   │  0.8088   │ 0.8024 │ 0.7502 │ 0.8738 │
+│  3   │  0.8313   │ 0.8207 │ 0.7851 │ 0.8882 │ ← Best Fold
+└──────┴───────────┴────────┴────────┴────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+MODEL 6: EfficientNet + Attention (FROM SCRATCH - No Pretrained)
+════════════════════════════════════════════════════════════════════════════════
+Configuration: 3 folds, 25 epochs/fold, batch_size=16, lr=1e-4
+Pretrained: No (random initialization)
+Parameters: ~65M
+
+OVERALL:
+  Mean Dice: 0.7879 ± 0.0136
+  RV Dice:   0.7876 ± 0.0142
+  MYO Dice:  0.7143 ± 0.0190
+  LV Dice:   0.8618 ± 0.0103
+
+PER-FOLD SCORES:
+┌──────┬───────────┬────────┬────────┬────────┐
+│ Fold │ Mean Dice │ RV     │ MYO    │ LV     │
+├──────┼───────────┼────────┼────────┼────────┤
+│  1   │  0.7834   │ 0.7739 │ 0.7136 │ 0.8628 │
+│  2   │  0.7740   │ 0.7818 │ 0.6914 │ 0.8488 │
+│  3   │  0.8063   │ 0.8071 │ 0.7379 │ 0.8739 │ ← Best Fold
+└──────┴───────────┴────────┴────────┴────────┘
+
+================================================================================
+                         KEY OBSERVATIONS
+================================================================================
+
+1. ATTENTION U-NET IS THE CLEAR WINNER
+   - Achieves 0.9104 Mean Dice (6% higher than next best)
+   - Most consistent across folds (lowest std: 0.0060)
+   - Best performance on all 3 cardiac structures
+   - Simple architecture without pretrained weights
+
+2. PRETRAINED WEIGHTS HAVE LIMITED BENEFIT FOR MEDICAL IMAGING
+   - EfficientNet+Attention (pretrained): 0.8313
+   - EfficientNet+Attention (scratch):    0.7879
+   - Improvement from pretrained: only +4.3%
+   - Simpler models trained from scratch outperform
+
+3. LV IS EASIEST TO SEGMENT (All models achieve >0.86)
+   - Attention U-Net: 0.9460
+   - 3D Res U-Net:    0.9131
+   - nnU-Net:         0.9085
+   
+4. MYO IS HARDEST TO SEGMENT (Most models <0.82)
+   - Attention U-Net: 0.8819
+   - nnU-Net:         0.8077
+   - 3D Res U-Net:    0.8001
+
+5. MODEL COMPLEXITY VS PERFORMANCE
+   - Attention U-Net (~31M params):    0.9104 ✓
+   - EfficientNet models (~65M params): 0.78-0.83 ✗
+   - More parameters ≠ better performance
+
+================================================================================
+                    TRAINING DETAILS PER MODEL
+================================================================================
+
+MODEL               | Epochs | Folds | Batch | LR     | Time/Fold | Total Time
+--------------------|--------|-------|-------|--------|-----------|------------
+Attention U-Net     | 50     | 5     | 16    | 1e-4   | ~45 min   | ~4 hours
+nnU-Net             | 50     | 5     | 16    | 1e-4   | ~50 min   | ~4.5 hours
+3D Res U-Net        | 30     | 5     | 2     | 1e-4   | ~60 min   | ~5 hours
+EfficientNet+Attn   | 50     | 5     | 16    | 1e-4   | ~40 min   | ~3.5 hours
+EfficientNet (scr)  | 25     | 3     | 16    | 1e-4   | ~20 min   | ~1 hour
+Eff+Attn (scratch)  | 25     | 3     | 16    | 1e-4   | ~20 min   | ~1 hour
+
+================================================================================
+                         FILES GENERATED
+================================================================================
+
+Results Files:
+├── kfold_attention_unet_results.json    (5-fold, 50 epochs)
+├── kfold_attention_unet_results.txt
+├── kfold_nnunet_results.json            (5-fold, 50 epochs)
+├── kfold_nnunet_results.txt
+├── kfold_resunet3d_results.json         (5-fold, 30 epochs)
+├── kfold_resunet3d_results.txt
+├── kfold_eff_attention_results.json     (5-fold, 50 epochs, pretrained)
+├── kfold_eff_attention_results.txt
+├── kfold_efficientnet_scratch_results.json  (3-fold, 25 epochs, no pretrain)
+└── kfold_eff_attention_scratch_results.json (3-fold, 25 epochs, no pretrain)
+
+Documentation:
+└── ATTENTION_UNET_ALGORITHM.txt         (Complete algorithm documentation)
+
+================================================================================
+                              END OF SUMMARY
+================================================================================

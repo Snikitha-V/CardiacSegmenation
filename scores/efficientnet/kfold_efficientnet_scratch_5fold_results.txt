@@ -1,0 +1,88 @@
+K-Fold Cross-Validation Results
+============================================================
+Model: efficientnet_scratch_5fold
+Date: 2026-01-17 17:47:43
+Folds: 5, Epochs: 50, Pretrained: No
+
+OVERALL RESULTS
+------------------------------------------------------------
+Mean Dice: 0.7351 ± 0.0252
+RV Dice:   0.6585 ± 0.0334
+MYO Dice:  0.7247 ± 0.0267
+LV Dice:   0.8221 ± 0.0227
+
+PER-FOLD RESULTS
+------------------------------------------------------------
+Fold 1: Mean=0.7669 RV=0.6984 MYO=0.7605 LV=0.8419 (Best Epoch: 33)
+Fold 2: Mean=0.6908 RV=0.5981 MYO=0.6791 LV=0.7951 (Best Epoch: 26)
+Fold 3: Mean=0.7443 RV=0.6605 MYO=0.7342 LV=0.8381 (Best Epoch: 28)
+Fold 4: Mean=0.7443 RV=0.6590 MYO=0.7320 LV=0.8419 (Best Epoch: 30)
+Fold 5: Mean=0.7292 RV=0.6763 MYO=0.7177 LV=0.7936 (Best Epoch: 40)
+
+PER-EPOCH HISTORY
+------------------------------------------------------------
+
+Fold 1:
+  Epoch 01: Loss=0.9769/0.7130 Dice: RV=0.2430 MYO=0.0533 LV=0.2148 Mean=0.1703
+  Epoch 05: Loss=0.2330/0.2029 Dice: RV=0.4959 MYO=0.6149 LV=0.6678 Mean=0.5929
+  Epoch 10: Loss=0.0805/0.0883 Dice: RV=0.5545 MYO=0.6765 LV=0.7498 Mean=0.6603
+  Epoch 15: Loss=0.0436/0.0602 Dice: RV=0.6520 MYO=0.7275 LV=0.8022 Mean=0.7272
+  Epoch 20: Loss=0.0300/0.0452 Dice: RV=0.6827 MYO=0.7559 LV=0.8277 Mean=0.7554
+  Epoch 25: Loss=0.0225/0.0392 Dice: RV=0.6928 MYO=0.7661 LV=0.8361 Mean=0.7650
+  Epoch 30: Loss=0.0187/0.0384 Dice: RV=0.6947 MYO=0.7589 LV=0.8423 Mean=0.7653
+  Epoch 35: Loss=0.0163/0.0401 Dice: RV=0.6937 MYO=0.7541 LV=0.8369 Mean=0.7616
+  Epoch 40: Loss=0.0148/0.0411 Dice: RV=0.6957 MYO=0.7555 LV=0.8339 Mean=0.7617
+  Epoch 45: Loss=0.0141/0.0395 Dice: RV=0.6938 MYO=0.7558 LV=0.8383 Mean=0.7626
+  Epoch 50: Loss=0.0139/0.0411 Dice: RV=0.6919 MYO=0.7544 LV=0.8348 Mean=0.7604
+
+Fold 2:
+  Epoch 01: Loss=1.0573/0.8731 Dice: RV=0.1002 MYO=0.0152 LV=0.0581 Mean=0.0578
+  Epoch 05: Loss=0.2943/0.2709 Dice: RV=0.4059 MYO=0.1388 LV=0.5828 Mean=0.3758
+  Epoch 10: Loss=0.1068/0.1269 Dice: RV=0.4175 MYO=0.5066 LV=0.6815 Mean=0.5352
+  Epoch 15: Loss=0.0576/0.0744 Dice: RV=0.5482 MYO=0.6383 LV=0.7620 Mean=0.6495
+  Epoch 20: Loss=0.0359/0.0613 Dice: RV=0.5615 MYO=0.6587 LV=0.7776 Mean=0.6659
+  Epoch 25: Loss=0.0267/0.0574 Dice: RV=0.5702 MYO=0.6657 LV=0.7797 Mean=0.6719
+  Epoch 30: Loss=0.0215/0.0550 Dice: RV=0.5700 MYO=0.6616 LV=0.7795 Mean=0.6703
+  Epoch 35: Loss=0.0184/0.0555 Dice: RV=0.5735 MYO=0.6690 LV=0.7884 Mean=0.6770
+  Epoch 40: Loss=0.0168/0.0536 Dice: RV=0.5821 MYO=0.6713 LV=0.7938 Mean=0.6824
+  Epoch 45: Loss=0.0158/0.0539 Dice: RV=0.5746 MYO=0.6688 LV=0.7900 Mean=0.6778
+  Epoch 50: Loss=0.0157/0.0562 Dice: RV=0.5786 MYO=0.6663 LV=0.7838 Mean=0.6762
+
+Fold 3:
+  Epoch 01: Loss=0.8716/0.5911 Dice: RV=0.1337 MYO=0.0030 LV=0.3558 Mean=0.1642
+  Epoch 05: Loss=0.2379/0.2168 Dice: RV=0.2580 MYO=0.4889 LV=0.6208 Mean=0.4559
+  Epoch 10: Loss=0.0935/0.0987 Dice: RV=0.5523 MYO=0.6230 LV=0.7284 Mean=0.6346
+  Epoch 15: Loss=0.0496/0.0675 Dice: RV=0.5531 MYO=0.6587 LV=0.7954 Mean=0.6690
+  Epoch 20: Loss=0.0314/0.0487 Dice: RV=0.6429 MYO=0.7064 LV=0.8174 Mean=0.7223
+  Epoch 25: Loss=0.0238/0.0444 Dice: RV=0.6506 MYO=0.7164 LV=0.8257 Mean=0.7309
+  Epoch 30: Loss=0.0192/0.0427 Dice: RV=0.6321 MYO=0.7215 LV=0.8364 Mean=0.7300
+  Epoch 35: Loss=0.0166/0.0408 Dice: RV=0.6501 MYO=0.7251 LV=0.8412 Mean=0.7388
+  Epoch 40: Loss=0.0152/0.0418 Dice: RV=0.6528 MYO=0.7260 LV=0.8434 Mean=0.7407
+  Epoch 45: Loss=0.0144/0.0418 Dice: RV=0.6503 MYO=0.7324 LV=0.8396 Mean=0.7408
+  Epoch 50: Loss=0.0142/0.0416 Dice: RV=0.6506 MYO=0.7252 LV=0.8396 Mean=0.7384
+
+Fold 4:
+  Epoch 01: Loss=1.0175/0.8410 Dice: RV=0.0074 MYO=0.0086 LV=0.1397 Mean=0.0519
+  Epoch 05: Loss=0.2737/0.2389 Dice: RV=0.3112 MYO=0.5187 LV=0.6536 Mean=0.4945
+  Epoch 10: Loss=0.1066/0.1053 Dice: RV=0.4897 MYO=0.6184 LV=0.7415 Mean=0.6166
+  Epoch 15: Loss=0.0572/0.0670 Dice: RV=0.5934 MYO=0.6702 LV=0.8004 Mean=0.6880
+  Epoch 20: Loss=0.0417/0.0507 Dice: RV=0.6239 MYO=0.7011 LV=0.8230 Mean=0.7160
+  Epoch 25: Loss=0.0286/0.0454 Dice: RV=0.6418 MYO=0.7148 LV=0.8287 Mean=0.7284
+  Epoch 30: Loss=0.0234/0.0408 Dice: RV=0.6590 MYO=0.7320 LV=0.8419 Mean=0.7443
+  Epoch 35: Loss=0.0202/0.0428 Dice: RV=0.6567 MYO=0.7229 LV=0.8368 Mean=0.7388
+  Epoch 40: Loss=0.0185/0.0410 Dice: RV=0.6497 MYO=0.7274 LV=0.8359 Mean=0.7376
+  Epoch 45: Loss=0.0176/0.0418 Dice: RV=0.6435 MYO=0.7273 LV=0.8352 Mean=0.7353
+  Epoch 50: Loss=0.0173/0.0414 Dice: RV=0.6453 MYO=0.7276 LV=0.8349 Mean=0.7360
+
+Fold 5:
+  Epoch 01: Loss=0.8776/0.6357 Dice: RV=0.0821 MYO=0.2807 LV=0.4310 Mean=0.2646
+  Epoch 05: Loss=0.2115/0.1997 Dice: RV=0.5618 MYO=0.5195 LV=0.6326 Mean=0.5713
+  Epoch 10: Loss=0.0836/0.0963 Dice: RV=0.5987 MYO=0.6175 LV=0.7203 Mean=0.6455
+  Epoch 15: Loss=0.0471/0.0667 Dice: RV=0.6200 MYO=0.6696 LV=0.7367 Mean=0.6754
+  Epoch 20: Loss=0.0321/0.0518 Dice: RV=0.6520 MYO=0.6889 LV=0.7777 Mean=0.7062
+  Epoch 25: Loss=0.0241/0.0473 Dice: RV=0.6640 MYO=0.6998 LV=0.7857 Mean=0.7165
+  Epoch 30: Loss=0.0198/0.0459 Dice: RV=0.6549 MYO=0.7196 LV=0.7877 Mean=0.7207
+  Epoch 35: Loss=0.0172/0.0461 Dice: RV=0.6753 MYO=0.7028 LV=0.7889 Mean=0.7224
+  Epoch 40: Loss=0.0156/0.0451 Dice: RV=0.6763 MYO=0.7177 LV=0.7936 Mean=0.7292
+  Epoch 45: Loss=0.0149/0.0452 Dice: RV=0.6657 MYO=0.7119 LV=0.7951 Mean=0.7242
+  Epoch 50: Loss=0.0147/0.0451 Dice: RV=0.6674 MYO=0.7148 LV=0.7953 Mean=0.7258

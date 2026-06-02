@@ -1,0 +1,10 @@
+/data/
+/OpenDataset/
+/weights/
+/models/**/*.pt
+/models/**/*.pth
+/venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.log

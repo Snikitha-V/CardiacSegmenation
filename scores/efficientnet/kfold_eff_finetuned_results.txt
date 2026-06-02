@@ -1,0 +1,21 @@
+5-Fold Cross-Validation Results
+============================================================
+Model      : eff_finetuned
+Date       : 2026-02-09 19:07:18
+Folds      : 5   Epochs/fold: 50
+Pretrained : True (fine-tuned)
+
+OVERALL RESULTS
+------------------------------------------------------------
+Mean Dice : 0.9078 +/- 0.0037
+RV  Dice  : 0.8989 +/- 0.0077
+MYO Dice  : 0.8794 +/- 0.0045
+LV  Dice  : 0.9452 +/- 0.0023
+
+PER-FOLD RESULTS
+------------------------------------------------------------
+  Fold 1: Mean=0.9109  RV=0.9065 MYO=0.8847 LV=0.9414  (epoch 44)
+  Fold 2: Mean=0.9024  RV=0.8893 MYO=0.8723 LV=0.9455  (epoch 44)
+  Fold 3: Mean=0.9079  RV=0.8955 MYO=0.8835 LV=0.9446  (epoch 41)
+  Fold 4: Mean=0.9126  RV=0.9092 MYO=0.8797 LV=0.9488  (epoch 48)
+  Fold 5: Mean=0.9053  RV=0.8937 MYO=0.8767 LV=0.9456  (epoch 49)

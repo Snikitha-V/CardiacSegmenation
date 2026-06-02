@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "evaluate_mnm.py", line 521, in main
+    ckpt = torch.load(wpath, map_location='cpu', weights_only=False)
+  File "C:\Users\student\miniconda3\envs\cardiac_seg\lib\site-packages\torch\serialization.py", line 1097, in load
+    return _load(
+  File "C:\Users\student\miniconda3\envs\cardiac_seg\lib\site-packages\torch\serialization.py", line 1525, in _load
+    result = unpickler.load()
+  File "C:\Users\student\miniconda3\envs\cardiac_seg\lib\site-packages\torch\serialization.py", line 1515, in find_class
+    return super().find_class(mod_name, name)
+ModuleNotFoundError: No module named 'numpy._core'

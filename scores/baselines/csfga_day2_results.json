@@ -1,0 +1,30 @@
+{
+  "day": 2,
+  "modification": "Replace FFT with SoftWavelet",
+  "scheduler": "CosineAnnealingLR",
+  "lr": 0.001,
+  "epochs": 50,
+  "results": {
+    "rv": 0.8982596616534626,
+    "myo": 0.8784336658085093,
+    "lv": 0.9431818671086255,
+    "mean_dice": 0.9066250648568658,
+    "best_epoch": 46,
+    "best_val_dice": 0.907593228878119
+  },
+  "success_criteria": {
+    "rv_threshold": 0.9,
+    "myo_threshold": 0.88,
+    "lv_threshold": 0.943
+  },
+  "success_check": {
+    "success": "False",
+    "rv_pass": "False",
+    "myo_pass": "False",
+    "lv_pass": "True",
+    "rv_value": 0.8982596616534626,
+    "myo_value": 0.8784336658085093,
+    "lv_value": 0.9431818671086255
+  },
+  "model_path": "best_csfga_day2.pt"
+}

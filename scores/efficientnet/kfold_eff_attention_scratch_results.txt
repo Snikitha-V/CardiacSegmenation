@@ -1,0 +1,10 @@
+FAST K-Fold Results: eff_attention_scratch
+============================================================
+Pretrained: NO (from scratch)
+Folds: 3, Epochs: 25
+Mixed Precision: YES
+
+Mean Dice: 0.7879 ± 0.0136
+RV Dice:   0.7876 ± 0.0142
+MYO Dice:  0.7143 ± 0.0190
+LV Dice:   0.8618 ± 0.0103

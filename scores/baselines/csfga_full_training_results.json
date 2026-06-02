@@ -1,0 +1,20 @@
+{
+  "model": "CSFGA U-Net",
+  "training_date": "2026-01-30T02:34:51.443205",
+  "best_val_dice": 0.9034364024798075,
+  "best_epoch": 74,
+  "test_results": {
+    "mean_dice": 0.9025075882673264,
+    "rv_dice": 0.8953255669159048,
+    "myo_dice": 0.8743315926369499,
+    "lv_dice": 0.9378656052491244
+  },
+  "config": {
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "train_patients": 90,
+    "val_patients": 10,
+    "test_patients": 50
+  }
+}

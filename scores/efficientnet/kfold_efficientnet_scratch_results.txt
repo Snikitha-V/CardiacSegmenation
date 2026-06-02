@@ -1,0 +1,10 @@
+FAST K-Fold Results: efficientnet_scratch
+============================================================
+Pretrained: NO (from scratch)
+Folds: 3, Epochs: 25
+Mixed Precision: YES
+
+Mean Dice: 0.8207 ± 0.0093
+RV Dice:   0.8011 ± 0.0166
+MYO Dice:  0.7717 ± 0.0154
+LV Dice:   0.8893 ± 0.0131

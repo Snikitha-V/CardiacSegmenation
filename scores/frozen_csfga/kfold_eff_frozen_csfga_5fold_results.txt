@@ -1,0 +1,37 @@
+5-Fold CV + Test Set Evaluation
+======================================================================
+Model    : EfficientNet-V2-M FROZEN Encoder + CSFGA Decoder
+Strategy : Encoder frozen, only CSFGA + decoder trainable
+Date     : 2026-02-11 06:33:40
+Folds    : 5   Epochs/fold: 50   LR: 0.001
+
+K-FOLD VALIDATION (100 training patients)
+------------------------------------------------------------
+Mean Dice : 0.8933 +/- 0.0071
+RV  Dice  : 0.8811 +/- 0.0072
+MYO Dice  : 0.8652 +/- 0.0085
+LV  Dice  : 0.9335 +/- 0.0072
+
+  Fold 1: Mean=0.8953  RV=0.8782 MYO=0.8710 LV=0.9368  (epoch 48)
+  Fold 2: Mean=0.8792  RV=0.8689 MYO=0.8495 LV=0.9193  (epoch 46)
+  Fold 3: Mean=0.8979  RV=0.8841 MYO=0.8741 LV=0.9355  (epoch 44)
+  Fold 4: Mean=0.8981  RV=0.8905 MYO=0.8661 LV=0.9375  (epoch 39)
+  Fold 5: Mean=0.8958  RV=0.8839 MYO=0.8650 LV=0.9386  (epoch 42)
+
+TEST SET EVALUATION (50 test patients)
+------------------------------------------------------------
+Ensemble (5-fold avg softmax):
+  Mean=0.8683  RV=0.8396  MYO=0.8579  LV=0.9074
+
+Best Fold (4):
+  Mean=0.8927  RV=0.8891  MYO=0.8605  LV=0.9287
+
+Per-Fold Test Scores:
+  Fold 1: Mean=0.8964  RV=0.8814 MYO=0.8698 LV=0.9379
+  Fold 2: Mean=0.8997  RV=0.8900 MYO=0.8688 LV=0.9403
+  Fold 3: Mean=0.8986  RV=0.8865 MYO=0.8735 LV=0.9357
+  Fold 4: Mean=0.8927  RV=0.8891 MYO=0.8605 LV=0.9287
+  Fold 5: Mean=0.8931  RV=0.8831 MYO=0.8652 LV=0.9309
+
+Per-Fold Test AVG +/- STD:
+  Mean=0.8961+/-0.0028  RV=0.8860+/-0.0033  MYO=0.8676+/-0.0044  LV=0.9347+/-0.0043

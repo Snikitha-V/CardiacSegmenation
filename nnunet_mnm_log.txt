@@ -1,0 +1,19 @@
+Device: cuda
+Patients: 170
+Slices: 4048
+nnUNet loaded successfully
+
+=== nnUNet Zero-Shot M&M-AI (192.7s) ===
+Overall (170 patients):
+  RV  = 0.2380
+  MYO = 0.7186
+  LV  = 0.2132
+  Mean= 0.3900
+
+Per-Vendor:
+       Canon ( 50 pts): RV=0.2913  MYO=0.7502  LV=0.2951  Mean=0.4455
+          GE ( 50 pts): RV=0.2547  MYO=0.7188  LV=0.2135  Mean=0.3957
+     Philips ( 50 pts): RV=0.1558  MYO=0.7153  LV=0.1317  Mean=0.3343
+     Siemens ( 20 pts): RV=0.2685  MYO=0.6479  LV=0.2114  Mean=0.3759
+
+Saved: C:\Users\student\Desktop\unet\scores\mnm_zeroshot\nnunet_mnm_zeroshot.json

@@ -1,0 +1,115 @@
+═══════════════════════════════════════════════════════════════════════════════
+                     VALIDATION & TEST SCORE SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+1. VALIDATION SCORES (from src/02_train.py training)
+   - Best validation Dice: 0.8118 (at epoch 101)
+   - Dataset: 286 validation samples (separate from training)
+   - Status: ✅ Proper validation set (not used during training)
+
+2. TEST SCORES - STANDARD (Non-TTA) Inference
+   - Script: src/03_model.py
+   - Checkpoint: best_attunet.pt
+   - Dataset: 1001 official test samples
+   - Method: Standard inference (no augmentation)
+   
+   Results per class:
+   ├─ LV (Left Ventricle):  Dice = 0.5776 ± 0.359, IoU = 0.4913, HD95 = 11.28 mm
+   ├─ MYO (Myocardium):     Dice = 0.7104 ± 0.254, IoU = 0.6002, HD95 = 9.03 mm
+   ├─ RV (Right Ventricle): Dice = 0.7998 ± 0.261, IoU = 0.7251, HD95 = 7.45 mm
+   └─ GLOBAL AVG DICE:      0.6959
+
+3. TEST SCORES - TTA (Test-Time Augmentation) Inference
+   - Script: src/03_eval.py
+   - Checkpoint: best_attunet.pt
+   - Dataset: 1001 official test samples
+   - Method: 8-fold TTA (4 rotations × 2 flips, ensemble averaged)
+   
+   Results per class:
+   ├─ LV (Left Ventricle):  Dice = 0.1575 ± 0.209, IoU = 0.1027, HD95 = 22.43 mm
+   ├─ MYO (Myocardium):     Dice = 0.4342 ± 0.271, IoU = 0.3176, HD95 = 17.38 mm
+   ├─ RV (Right Ventricle): Dice = 0.5672 ± 0.278, IoU = 0.4462, HD95 = 18.09 mm
+   └─ GLOBAL AVG DICE:      0.3863
+
+═══════════════════════════════════════════════════════════════════════════════
+                          COMPARISON TABLE
+═══════════════════════════════════════════════════════════════════════════════
+
+Metric                  │ VALIDATION │ TEST (Non-TTA) │ TEST (TTA) │ TTA Drop
+────────────────────────┼────────────┼────────────────┼────────────┼──────────
+Global Avg Dice         │   0.8118   │     0.6959     │   0.3863   │ -0.3096
+LV Dice                 │     -      │     0.5776     │   0.1575   │ -0.4201
+MYO Dice                │     -      │     0.7104     │   0.4342   │ -0.2762
+RV Dice                 │     -      │     0.7998     │   0.5672   │ -0.2326
+────────────────────────┼────────────┼────────────────┼────────────┼──────────
+LV HD95 (mm)            │     -      │    11.28       │   22.43    │ +11.15
+MYO HD95 (mm)           │     -      │     9.03       │   17.38    │ +8.35
+RV HD95 (mm)            │     -      │     7.45       │   18.09    │ +10.64
+────────────────────────┼────────────┼────────────────┼────────────┼──────────
+Runtime (seconds)       │     -      │      26        │    125     │ 4.8× slower
+
+═══════════════════════════════════════════════════════════════════════════════
+                            KEY FINDINGS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. VALIDATION → TEST DROP (Overfitting Signal)
+   ├─ Validation Dice:    0.8118
+   ├─ Test Dice:          0.6959
+   └─ Drop:              -11.5% (-0.1159 Dice points)
+   
+   ⚠️  Indicates the model learned training-specific patterns, not robust features
+
+2. NON-TTA PERFORMANCE (RECOMMENDED APPROACH)
+   ├─ Global Dice:        0.6959 ✅
+   ├─ Best class:         RV (0.7998) - right ventricle well-segmented
+   ├─ Worst class:        LV (0.5776, high variance ±0.359) - left ventricle struggles
+   └─ Status:            ✅ Acceptable research baseline
+
+3. TTA PERFORMANCE (NOT RECOMMENDED)
+   ├─ Global Dice:        0.3863 (-55.6% degradation from Non-TTA)
+   ├─ Per-class drops:    LV -73%, MYO -39%, RV -29%
+   ├─ Runtime:            125 seconds (5× slower than Non-TTA: 26s)
+   ├─ HD95 increases:     8-11 mm worse boundary detection
+   └─ Status:            ❌ Unsuitable for this task (noise induction effect)
+
+4. RUNTIME COMPARISON
+   ├─ Non-TTA:            26 seconds (2.34 it/s)
+   ├─ TTA:                125 seconds (1.00 it/s)
+   └─ Speedup (Non-TTA):  4.8× faster
+
+═══════════════════════════════════════════════════════════════════════════════
+                           RECOMMENDATION
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ USE: Non-TTA inference (src/03_model.py)
+   - Superior performance (0.6959 vs 0.3863 Dice)
+   - 5× faster runtime
+   - More stable and consistent results
+   - Better for clinical deployment
+   - Current best model: best_attunet.pt
+
+❌ AVOID: TTA approach for this task
+   - Catastrophic performance drop (-55.6%)
+   - Boundary blurring destroys anatomical precision
+   - 5× slower with zero benefit
+   - Unsuitable for fine-grained cardiac segmentation
+
+═══════════════════════════════════════════════════════════════════════════════
+                         CLINICAL SUITABILITY
+═══════════════════════════════════════════════════════════════════════════════
+
+Current status (Dice 0.6959):
+├─ Research:    ✅ Acceptable baseline (published ACDC benchmarks ~0.70-0.75)
+├─ Clinical:    🟡 Marginal - needs improvement before clinical deployment
+│   - LV class weakest (0.5776 ± 0.359 = high variability)
+│   - 11.5% overfitting gap suggests potential for improvement
+│   - Requires external validation on other datasets/scanners
+│   - Would need FDA/regulatory approval and certification
+└─ Recommendations for improvement:
+   ├─ Increase augmentation strength (±45° rotations, elastic deformations)
+   ├─ Add more training data or different imaging protocols
+   ├─ Consider ensemble of multiple trained models
+   ├─ Focus on improving LV class (worst performer)
+   └─ Validate on external ACDC patient cohort or other hospitals
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,21 @@
+Frozen EfficientNet Encoder + CSFGA — FROM SCRATCH Training
+======================================================================
+Model    : EfficientNet-V2-M FROZEN Encoder + CSFGA Decoder
+Strategy : FROM SCRATCH (no fine-tuning, random decoder/CSFGA init)
+Date     : 2026-02-12 00:31:17
+Epochs   : 100   LR: 0.001   Batch: 16
+Params   : 68,848,140 total  16,647,704 trainable  52,200,436 frozen
+
+TRAINING (ALL 100 patients, 1902 slices)
+------------------------------------------------------------
+  Best train Mean Dice: 0.9254 (epoch 100)
+
+TEST SET EVALUATION (50 patients, 1076 slices)
+------------------------------------------------------------
+  Mean Dice : 0.9091
+  RV  Dice  : 0.8991
+  MYO Dice  : 0.8816
+  LV  Dice  : 0.9466
+
+Training time: 160.9 min
+Checkpoint   : c:\Users\student\Desktop\unet\src\..\models\frozen_csfga\best_frozen_csfga_scratch.pt

@@ -1,0 +1,13 @@
+Model,Weights,Dataset,Subset,RV,MYO,LV,Mean,N_patients
+EffFrozenCSFGAUNet,best_eff_frozen_csfga.pt,ACDC,test,0.8993,0.8756,0.9407,0.9052,50
+FixedEffFrozenCSFGAUNet,best_fixed_frozen_csfga_scratch.pt,ACDC,test,0.9004,0.8845,0.9470,0.9106,50
+EffFrozenCSFGAUNet,best_eff_frozen_csfga.pt,M&M-AI,all,0.8321,0.7840,0.8512,0.8224,170
+FixedEffFrozenCSFGAUNet,best_fixed_frozen_csfga_scratch.pt,M&M-AI,all,0.8411,0.7919,0.8536,0.8289,170
+EffFrozenCSFGAUNet,best_eff_frozen_csfga.pt,M&M-AI,Canon,0.8211,0.8115,0.8819,0.8381,50
+FixedEffFrozenCSFGAUNet,best_fixed_frozen_csfga_scratch.pt,M&M-AI,Canon,0.8395,0.8134,0.8824,0.8451,50
+EffFrozenCSFGAUNet,best_eff_frozen_csfga.pt,M&M-AI,GE,0.8526,0.7901,0.8547,0.8324,50
+FixedEffFrozenCSFGAUNet,best_fixed_frozen_csfga_scratch.pt,M&M-AI,GE,0.8615,0.8016,0.8519,0.8383,50
+EffFrozenCSFGAUNet,best_eff_frozen_csfga.pt,M&M-AI,Philips,0.8480,0.7848,0.8392,0.8240,50
+FixedEffFrozenCSFGAUNet,best_fixed_frozen_csfga_scratch.pt,M&M-AI,Philips,0.8456,0.7946,0.8488,0.8297,50
+EffFrozenCSFGAUNet,best_eff_frozen_csfga.pt,M&M-AI,Siemens,0.7689,0.6979,0.7959,0.7542,20
+FixedEffFrozenCSFGAUNet,best_fixed_frozen_csfga_scratch.pt,M&M-AI,Siemens,0.7824,0.7071,0.7977,0.7624,20

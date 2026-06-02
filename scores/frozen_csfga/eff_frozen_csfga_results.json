@@ -1,0 +1,14 @@
+{
+  "model": "EfficientNet-V2-M Frozen Encoder + CSFGA Decoder",
+  "test_mean_dice": 0.9051825819062252,
+  "test_rv": 0.8992582410573959,
+  "test_myo": 0.8756035171887454,
+  "test_lv": 0.9406859874725342,
+  "best_val_dice": 0.9006936809955498,
+  "best_val_epoch": 77,
+  "total_params": 68848140,
+  "trainable_params": 16647704,
+  "frozen_params": 52200436,
+  "epochs": 100,
+  "training_time_min": 150.4
+}

@@ -1,0 +1,15 @@
+Fixed Frozen EfficientNet + CSFGA -- 3 Fixes Applied
+============================================================
+Fix 1: Bandpass FFT (keep_low=0.9, keep_high=0.1)
+Fix 2: Strong residual (skip + 0.1 * csfga_out)
+Fix 3: Softmax gate (F.softmax dim=1)
+
+TEST RESULTS:
+  RV  Dice : 0.9004
+  MYO Dice : 0.8845
+  LV  Dice : 0.9470
+  Mean Dice: 0.9106
+
+Targets: RV >= 0.8940 MET
+         MYO >= 0.8800 MET
+Training time: 164.8 min
